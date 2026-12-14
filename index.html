@@ -3022,7 +3022,7 @@
             {
               "op": "readproperty",
               "href": "http://camera.example.com/live",
-              "subprotocol": "hls"
+              "subprotocol": "hls",
               "contentType": "video/mp4"
             }
           ]
@@ -3038,7 +3038,7 @@
           const decoded = decode(value)
           UI.show(decoded)
           // Read some more, and call this function again
-          return reader.read().then(processText);
+          return reader.read().then(processVideo);
         });
       </pre>
       <p>Here consider that the JSON object is too big to be read wholly in the memory. Therefore,
@@ -4189,14 +4189,14 @@
               reset: {
                 description: "Reset the temperature sensor",
                 input: {
-                  temperature: temperatureValueDefinition
+                  temperature: temperaturePropertyDefinition
                 },
                 output: null,
                 forms: []
               },
             },
             events: {
-              onchange: temperatureValueDefinition
+              onchange: temperaturePropertyDefinition
             }
           };
           let thing1 = await WOT.produce(tdFragment);
@@ -4592,7 +4592,7 @@
           console.log("Thing name: " + thing.getThingDescription().title);
         };
         if (discovery.error) {
-          console.log("Discovery stopped because of an error: " + error.message);
+          console.log("Discovery stopped because of an error: " + discovery.error.message);
         }
       </pre>
       <p>
@@ -4610,7 +4610,7 @@
           console.log("Found Thing Description for " + td.title);
         };
         if (discovery.error) {
-          console.log("Discovery stopped because of an error: " + error.message);
+          console.log("Discovery stopped because of an error: " + discovery.error.message);
         }
       </pre>
     </section> <!-- Examples -->
