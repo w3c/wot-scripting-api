@@ -4256,6 +4256,7 @@
                     "maximum": 255
                 }
               }
+            }
           };
           instance["name"] = "mySensor";
           instance.properties["brightness"] = {
@@ -4269,7 +4270,7 @@
             description: "Get status object",
             input: null,
             output: {
-              status : statusValueDefinition;
+              status : statusValueDefinition
             },
             forms: [...]
           };
@@ -4278,7 +4279,6 @@
           var thing2 = new ExposedThing(instance);
           // TODO: add service handlers
           await thing2.expose();
-          });
         } catch (err) {
            console.log("Error creating ExposedThing: " + err);
         }
