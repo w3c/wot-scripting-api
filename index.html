@@ -4176,27 +4176,27 @@
       </p>
       <pre class="example highlight" title="Create ExposedThing with a simple Property">
         try {
-          let temperaturePropertyDefinition = {
+          let temperatureValueDefinition = {
             type: "number",
             minimum: -50,
             maximum: 10000
           };
           let tdFragment = {
             properties: {
-              temperature: temperaturePropertyDefinition
+              temperature: temperatureValueDefinition
             },
             actions: {
               reset: {
                 description: "Reset the temperature sensor",
                 input: {
-                  temperature: temperaturePropertyDefinition
+                  temperature: temperatureValueDefinition
                 },
                 output: null,
                 forms: []
               },
             },
             events: {
-              onchange: temperaturePropertyDefinition
+              onchange: temperatureValueDefinition
             }
           };
           let thing1 = await WOT.produce(tdFragment);
