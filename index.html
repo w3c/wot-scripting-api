@@ -3028,7 +3028,7 @@
             {
               "op": "readproperty",
               "href": "http://camera.example.com/live",
-              "subprotocol": "hls"
+              "subprotocol": "hls",
               "contentType": "video/mp4"
             }
           ]
@@ -3044,7 +3044,7 @@
           const decoded = decode(value)
           UI.show(decoded)
           // Read some more, and call this function again
-          return reader.read().then(processText);
+          return reader.read().then(processVideo);
         });
       </pre>
       <p>Here consider that the JSON object is too big to be read wholly in the memory. Therefore,
@@ -4193,14 +4193,14 @@
       </p>
       <pre class="example highlight" title="Create ExposedThing with a simple Property">
         try {
-          let temperaturePropertyDefinition = {
+          let temperatureValueDefinition = {
             type: "number",
             minimum: -50,
             maximum: 10000
           };
           let tdFragment = {
             properties: {
-              temperature: temperaturePropertyDefinition
+              temperature: temperatureValueDefinition
             },
             actions: {
               reset: {
@@ -4609,7 +4609,7 @@
           console.log("Thing name: " + thing.getThingDescription().title);
         };
         if (discovery.error) {
-          console.log("Discovery stopped because of an error: " + error.message);
+          console.log("Discovery stopped because of an error: " + discovery.error.message);
         }
       </pre>
       <p>
@@ -4627,7 +4627,7 @@
           console.log("Found Thing Description for " + td.title);
         };
         if (discovery.error) {
-          console.log("Discovery stopped because of an error: " + error.message);
+          console.log("Discovery stopped because of an error: " + discovery.error.message);
         }
       </pre>
     </section> <!-- Examples -->
