@@ -465,8 +465,8 @@
       </p>
       <pre class="example" title="Requesting a Thing Description">
         try {
-          const td = await requestThingDescription('https://tds.mythings.biz/sensor11');
-          const thing = await WoT.consume(td);
+          const td = await WOT.requestThingDescription('https://tds.mythings.biz/sensor11');
+          const thing = await WOT.consume(td);
           console.log("Thing name: " + thing.getThingDescription().title);
         } catch (err) {
           console.log("Requesting TD failed", err.message);
@@ -2927,14 +2927,16 @@
         The next example illustrates how to fetch a <a>TD</a> by URL, create a {{ConsumedThing}}, read metadata (title), read property value, subscribe to property change, subscribe to a WoT event, unsubscribe.
       </p>
       <pre class="example" title="Thing Client API example with data value">
+        let thing;
         try {
-          let res = await fetch("https://tds.mythings.org/sensor11");
-          let td = res.json();
-          let thing = new ConsumedThing(td);
+          const res = await fetch("https://tds.mythings.org/sensor11");
+          const td = await res.json();
+          thing = await WOT.consume(td);
           console.log("Thing " + thing.getThingDescription().title + " consumed.");
         } catch (e) {
-          console.log("TD fetch error: " + e.message);
-        };
+          console.log("Error fetching or consuming the TD: " + e.message);
+          throw e;
+        }
 
         let readySubscription;
         try {
@@ -2961,6 +2963,7 @@
           });
         } catch (e) {
           console.log("Error starting measurement.");
+          throw e;
         }
 
         setTimeout(async () => {
@@ -4605,7 +4608,7 @@
           3000);
         for await (const td of discovery) {
           console.log("Found Thing Description for " + td.title);
-          let thing = new ConsumedThing(td);
+          const thing = await WOT.consume(td);
           console.log("Thing name: " + thing.getThingDescription().title);
         };
         if (discovery.error) {
