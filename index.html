@@ -4031,6 +4031,18 @@
           </li>
           <li>
             Otherwise, send back a {{NotFoundError}} in the reply as defined in
+          <li>
+            If |this|.{{ExposedThing/[[unsubscribeHandlers]]}}[|name|]
+            [=map/exists=] and is a {{Function}}, invoke it given |options| and stop.
+          </li>
+          <li>
+           if |this|.{{ExposedThing/[[eventListeners]]}}[|name|] contains a
+            |subscriber| whose subscriber information identifies the sender of this request,
+            [=list/remove=] |subscriber| from |this|.{{ExposedThing/[[eventListeners]]}}[|name|],
+            send back a reply as defined in the <a>Protocol Bindings</a> and stop.
+          </li>
+          <li>
+            Otherwise, send back a {{NotFoundError}} in the reply as defined in
             the <a>Protocol Bindings</a> and stop.
           </li>
         </ol>
