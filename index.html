@@ -3537,6 +3537,15 @@
             send back a {{NotFoundError}} in the reply and stop.
           </li>
           <li>
+            Let |observer| be the entry in |this|.{{ExposedThing/[[propertyObservers]]}}[|name|]
+            whose request sender information identifies the sender of this request, or
+            `undefined` if there is none.
+          </li>
+          <li>
+            If |observer| is not `undefined`, [=list/remove=] |observer| from
+            |this|.{{ExposedThing/[[propertyObservers]]}}[|name|].
+          </li>
+          <li>
             Let |handler| be |this|.{{ExposedThing/[[unobserveHandlers]]}}[|name|];
           </li>
           <li>
@@ -3544,14 +3553,11 @@
             reply following the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, if |this|.{{ExposedThing/[[propertyObservers]]}}[|name|] contains an
-            |observer| whose request sender information identifies the sender of this request,
-            [=list/remove=] |observer| from |this|.{{ExposedThing/[[propertyObservers]]}}[|name|],
-            send back a reply as defined in the <a>Protocol Bindings</a> and stop.
+            If |observer| is `undefined`, send back a {{NotFoundError}} in the reply as
+            defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, send back a {{NotFoundError}} in the reply as defined in
-            the <a>Protocol Bindings</a> and stop.
+            Send back a reply as defined in the <a>Protocol Bindings</a>.
           </li>
         </ol>
       </div>
@@ -4020,18 +4026,25 @@
             {{NotFoundError}} and stop.
           </li>
           <li>
+            Let |subscriber| be the entry in |this|.{{ExposedThing/[[eventListeners]]}}[|name|]
+            whose subscriber information identifies the sender of this request, or
+            `undefined` if there is none.
+          </li>
+          <li>
+            If |subscriber| is not `undefined`, [=list/remove=] |subscriber| from
+            |this|.{{ExposedThing/[[eventListeners]]}}[|name|].
+          </li>
+          <li>
             If |this|.{{ExposedThing/[[unsubscribeHandlers]]}}[|name|]
-            [=map/exists=] and is a {{Function}}, invoke it given |options| and stop.
+            [=map/exists=] and is a {{Function}}, invoke it given |options|, then send back
+            a reply as defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, if |this|.{{ExposedThing/[[eventListeners]]}}[|name|] contains a
-            |subscriber| whose subscriber information identifies the sender of this request,
-            [=list/remove=] |subscriber| from |this|.{{ExposedThing/[[eventListeners]]}}[|name|],
-            send back a reply as defined in the <a>Protocol Bindings</a> and stop.
+            If |subscriber| is `undefined`, send back a {{NotFoundError}} in the reply as
+            defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, send back a {{NotFoundError}} in the reply as defined in
-            the <a>Protocol Bindings</a> and stop.
+            Send back a reply as defined in the <a>Protocol Bindings</a>.
           </li>
         </ol>
       </div>
