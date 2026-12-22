@@ -465,8 +465,8 @@
       </p>
       <pre class="example" title="Requesting a Thing Description">
         try {
-          const td = await WOT.requestThingDescription('https://tds.mythings.biz/sensor11');
-          const thing = await WOT.consume(td);
+          const td = await WoT.requestThingDescription('https://tds.mythings.biz/sensor11');
+          const thing = await WoT.consume(td);
           console.log("Thing name: " + thing.getThingDescription().title);
         } catch (err) {
           console.log("Requesting TD failed", err.message);
@@ -510,21 +510,21 @@
       </div>
     </section>
   </section>
-  <section data-dfn-for="WOT" data-cite="webidl">
-  <h2>The <dfn>WOT</dfn> namespace</dfn></h2>
+  <section data-dfn-for="WoT" data-cite="webidl">
+  <h2>The <dfn>WoT</dfn> namespace</dfn></h2>
   <p>
     Defines the <dfn>WoT API object</dfn> as a singleton and contains the API
     methods, grouped by conformance classes.
   </p>
   <pre class="idl">
     [SecureContext, Exposed=(Window,Worker)]
-    namespace WOT {
+    namespace WoT {
       // methods defined in UA conformance classes
     };
   </pre>
   <section> <h3>The <dfn>consume()</dfn> method</h3>
     <pre class="idl">
-      partial namespace WOT {
+      partial namespace WoT {
         Promise&lt;ConsumedThing&gt; consume(ThingDescription td);
       };
     </pre>
@@ -559,7 +559,7 @@
     <pre class="idl">
       typedef object ExposedThingInit;
 
-      partial namespace WOT {
+      partial namespace WoT {
         Promise&lt;ExposedThing&gt; produce(ExposedThingInit init);
       };
     </pre>
@@ -680,7 +680,7 @@
 
   <section> <h3>The <dfn>discover()</dfn> method</h3>
     <pre class="idl">
-      partial namespace WOT {
+      partial namespace WoT {
         Promise&lt;ThingDiscoveryProcess&gt; discover(optional ThingFilter filter = {});
       };
     </pre>
@@ -738,7 +738,7 @@
 
   <section> <h3>The <dfn>exploreDirectory()</dfn> method</h3>
     <pre class="idl">
-      partial namespace WOT {
+      partial namespace WoT {
         Promise&lt;ThingDiscoveryProcess&gt; exploreDirectory(USVString url,
             optional ThingFilter filter = {});
       };
@@ -803,7 +803,7 @@
 
   <section> <h3>The <dfn>requestThingDescription()</dfn> method</h3>
     <pre class="idl">
-      partial namespace WOT {
+      partial namespace WoT {
         Promise&lt;ThingDescription&gt; requestThingDescription(USVString url);
       };
     </pre>
@@ -2931,7 +2931,7 @@
         try {
           const res = await fetch("https://tds.mythings.org/sensor11");
           const td = await res.json();
-          thing = await WOT.consume(td);
+          thing = await WoT.consume(td);
           console.log("Thing " + thing.getThingDescription().title + " consumed.");
         } catch (e) {
           console.log("Error fetching or consuming the TD: " + e.message);
@@ -4219,7 +4219,7 @@
               onchange: temperatureValueDefinition
             }
           };
-          let thing1 = await WOT.produce(tdFragment);
+          let thing1 = await WoT.produce(tdFragment);
           // initialize Properties
           await thing1.writeProperty("temperature", 0);
           // add service handlers
@@ -4593,14 +4593,14 @@
       </p>
       <pre class="example" title="Fetch the Thing Description of a Thing">
         let url = "https://mythings.com/thing1";
-        let td = await WOT.requestThingDescription(url);
+        let td = await WoT.requestThingDescription(url);
         console.log("Found Thing Description for " + td.title);
       </pre>
       <p>
         The next example finds {{ThingDescription}} objects of <a>Thing</a>s listed in a <a>TD Directory</a> service. We set a timeout for safety.
       </p>
       <pre class="example" title="Discover Things via directory">
-        let discovery = await WOT.exploreDirectory("http://directory.wotservice.org");
+        let discovery = await WoT.exploreDirectory("http://directory.wotservice.org");
         setTimeout( () => {
             discovery.stop();
             console.log("Discovery stopped after timeout.");
@@ -4608,7 +4608,7 @@
           3000);
         for await (const td of discovery) {
           console.log("Found Thing Description for " + td.title);
-          const thing = await WOT.consume(td);
+          const thing = await WoT.consume(td);
           console.log("Thing name: " + thing.getThingDescription().title);
         };
         if (discovery.error) {
@@ -4617,10 +4617,10 @@
       </pre>
       <p>
         The next example is for a generic discovery, by any means provisioned
-        to the WOT runtime, including local Things, if any is available.
+        to the WoT runtime, including local Things, if any is available.
       </p>
       <pre class="example" title="Discover Things in a network">
-        let discovery = await WOT.discover();
+        let discovery = await WoT.discover();
         setTimeout( () => {
             discovery.stop();
             console.log("Stopped open-ended discovery");
@@ -4825,8 +4825,8 @@
           represented indirectly.
         </p>
         <pre class="example" title="Open a lock">
-          const lockTd = await WOT.requestThingDescription('https://td.my.com/lock-00123');
-          const lock = await WOT.consume(lockTd);
+          const lockTd = await WoT.requestThingDescription('https://td.my.com/lock-00123');
+          const lock = await WoT.consume(lockTd);
           const status = await lock.readProperty('status');
           console.log(await status.value());
           await lock.invokeAction('open', 'withThisKey');
