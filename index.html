@@ -2209,8 +2209,8 @@
           <li>
             For each key |key:string| in |properties|,
             run the <a>create interaction request</a> steps given
-            |properties|[|key|], |form| and the value for |schema|[|key|].
-            If that throws for any |name|, [=reject=] <a>promise</a> with that
+            |properties|[|key|], |form| and |schemas|[|key|].
+            If that throws, [=reject=] |promise| with that
             exception and stop.
           </li>
           <li>
