@@ -3482,9 +3482,11 @@
             reply and stop.
           </li>
           <li>
-            Internally save the request sender information together with |options| and
-            |this|.{{ExposedThing/[[propertyObservers]]}}[|name|], in order to be able
-            to notify about <a>Property</a> value changes.
+            Let |observer| be a tuple formed of |options| and the request sender
+            information needed to notify about <a>Property</a> value changes.
+          </li>
+          <li>
+            [=list/Append=] |observer| to |this|.{{ExposedThing/[[propertyObservers]]}}[|name|].
           </li>
         </ol>
       </div>
@@ -3549,6 +3551,15 @@
             send back a {{NotFoundError}} in the reply and stop.
           </li>
           <li>
+            Let |observer| be the entry in |this|.{{ExposedThing/[[propertyObservers]]}}[|name|]
+            whose request sender information identifies the sender of this request, or
+            `undefined` if there is none.
+          </li>
+          <li>
+            If |observer| is not `undefined`, [=list/remove=] |observer| from
+            |this|.{{ExposedThing/[[propertyObservers]]}}[|name|].
+          </li>
+          <li>
             Let |handler| be |this|.{{ExposedThing/[[unobserveHandlers]]}}[|name|];
           </li>
           <li>
@@ -3556,12 +3567,11 @@
             reply following the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, if |this|.{{ExposedThing/[[propertyObservers]]}}[|name|] [=map/exists=],
-            remove it from |this|.{{ExposedThing/[[propertyObservers]]}}, send back a reply as defined in the <a>Protocol Bindings</a> and stop.
+            If |observer| is `undefined`, send back a {{NotFoundError}} in the reply as
+            defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise, send back a {{NotFoundError}} in the reply as defined in
-            the <a>Protocol Bindings</a> and stop.
+            Send back a reply as defined in the <a>Protocol Bindings</a>.
           </li>
         </ol>
       </div>
@@ -3961,7 +3971,10 @@
                 notification response.
               </li>
               <li>
-                Set |this|.{{ExposedThing/[[eventListeners]]}}[|name|] to |subscriber|.
+                [=list/Append=] |subscriber| to |this|.{{ExposedThing/[[eventListeners]]}}[|name|].
+              </li>
+              <li>
+                Send back a reply as defined in the <a>Protocol Bindings</a>.
               </li>
             </ol>
           </li>
@@ -4030,15 +4043,25 @@
             {{NotFoundError}} and stop.
           </li>
           <li>
+            Let |subscriber| be the entry in |this|.{{ExposedThing/[[eventListeners]]}}[|name|]
+            whose subscriber information identifies the sender of this request, or
+            `undefined` if there is none.
+          </li>
+          <li>
+            If |subscriber| is not `undefined`, [=list/remove=] |subscriber| from
+            |this|.{{ExposedThing/[[eventListeners]]}}[|name|].
+          </li>
+          <li>
             If |this|.{{ExposedThing/[[unsubscribeHandlers]]}}[|name|]
-            [=map/exists=] and is a {{Function}}, invoke it given |options| and stop.
+            [=map/exists=] and is a {{Function}}, invoke it given |options|, then send back
+            a reply as defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Otherwise |name| [=map/exists] in |this|.{{ExposedThing/[[eventListeners]]}},
-            [=map/remove=] |name|.
+            If |subscriber| is `undefined`, send back a {{NotFoundError}} in the reply as
+            defined in the <a>Protocol Bindings</a> and stop.
           </li>
           <li>
-            Return `this`.
+            Send back a reply as defined in the <a>Protocol Bindings</a>.
           </li>
         </ol>
       </div>
