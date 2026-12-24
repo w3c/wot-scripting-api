@@ -565,7 +565,7 @@
     </pre>
     <div>
       Belongs to the <a>WoT Producer</a> conformance class. Expects a |init:ExposedThingInit| argument and returns a {{Promise}}
-      that resolves with an {{ExposedThing}} object that extends {{ConsumedThing}} with a server interface,
+      that resolves with an {{ExposedThing}} object providing a server interface,
       i.e. the ability to define request handlers. The |init:ExposedThingInit| object is an instance of the <a>ExposedThingInit</a> type.
       Specifically, an <a>ExposedThingInit</a> value is a dictionary used for the initialization of an <a>ExposedThing</a> and
       it represents a <a>Partial TD</a> as described in the [[!wot-architecture11]]. As such, it has the same
@@ -4220,8 +4220,6 @@
             }
           };
           let thing1 = await WoT.produce(tdFragment);
-          // initialize Properties
-          await thing1.writeProperty("temperature", 0);
           // add service handlers
           thing1.setPropertyReadHandler("temperature", () => {
              return readLocalTemperatureSensor();  // Promise
@@ -4234,12 +4232,14 @@
       </pre>
 
       <p>
-        The next example illustrates how to add or modify a <a>Property</a> definition on an existing {{ExposedThing}}: take its |td| property, add or modify it, then create another {{ExposedThing}} with that.
+        Given an existing {{ExposedThing}} named <code>thing1</code>, the next
+        example copies its <a>Thing Description</a>, adds <a>Property</a>
+        definitions and creates another {{ExposedThing}} from the copy.
       </p>
       <pre class="example highlight" title="Add an object Property">
         try {
           // create a deep copy of thing1's TD
-          let instance = JSON.parse(JSON.stringify(thing1.td));
+          let instance = JSON.parse(JSON.stringify(thing1.getThingDescription()));
           const statusValueDefinition = {
             type: "object",
             properties: {
@@ -4279,7 +4279,7 @@
           };
           instance.events["onstatuschange"] = statusValueDefinition;
           instance.forms = [...];  // update
-          var thing2 = new ExposedThing(instance);
+          const thing2 = await WoT.produce(instance);
           // TODO: add service handlers
           await thing2.expose();
         } catch (err) {
