@@ -1960,7 +1960,7 @@
             If |form| is failure, [=reject=] |promise| with a {{SyntaxError}} and stop.
           </li>
           <li>
-            Let |result:object| be an object and for each string |name:string| in |propertyNames| add a property with key |name| and the value `null`.
+            Let |result| be a new {{PropertyReadMap}}.
           </li>
           <li>
             If this cannot be done with a single request with the <a>Protocol Bindings</a>, [=reject=] |promise| with a
@@ -1984,11 +1984,13 @@
             </ol>
           </li>
           <li>
-            Process the response and for each |key| in |result|, run the following
-            sub-steps:
+            Let |values| be an object with the keys and values obtained in the reply.
+          </li>
+          <li>
+            For each |key| in |propertyNames|, run the following sub-steps:
             <ol>
               <li>
-                Let |value| be |result|[|key|].
+                Let |value| be |values|[|key|].
               </li>
               <li>
                 Let |schema| be |this|.{{ConsumedThing/[[td]]}}.|properties|[|key|].
@@ -1997,6 +1999,9 @@
                 Let |property| be the result of running
                 <a>parse interaction response</a> on |value|, |form| and
                 |schema|.
+              </li>
+              <li>
+                [=map/Set=] |result|'s <a data-cite="WEBIDL#dfn-map-entries">map entries</a>[|key|] to |property|.
               </li>
             </ol>
           </li>
@@ -2063,14 +2068,16 @@
             </ol>
           </li>
           <li>
-            Process the reply and let |result:object| be an object with the keys and values obtained in the reply.
+            Let |values| be an object with the keys and values obtained in the reply.
           </li>
           <li>
-            Process the response and for each |key| in |result|, run the following
-            sub-steps:
+            Let |result| be a new {{PropertyReadMap}}.
+          </li>
+          <li>
+            For each |key| in |values|, run the following sub-steps:
             <ol>
               <li>
-                Let |value| be |result|[|key|].
+                Let |value| be |values|[|key|].
               </li>
               <li>
                 Let |schema| be |this|.{{ConsumedThing/[[td]]}}.|properties|[|key|].
@@ -2079,6 +2086,9 @@
                 Let |property| be the result of running
                 <a>parse interaction response</a> on |value|, |form| and
                 |schema|.
+              </li>
+              <li>
+                [=map/Set=] |result|'s <a data-cite="WEBIDL#dfn-map-entries">map entries</a>[|key|] to |property|.
               </li>
             </ol>
           </li>
