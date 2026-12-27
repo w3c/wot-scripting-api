@@ -2980,27 +2980,27 @@
         }, 10000);
       </pre>
       <p>
-        The following shows an advance usage of {{InteractionOutput}} to read a property without a {{DataSchema}}.
+        The following example uses {{InteractionOutput}} to read an action result without an output {{DataSchema}}.
       </p>
       <pre class="example" title="Thing Client API example with arrayBuffer">
         /*
-        * takePicture affordance form:
-        * "form": {
+        * takePicture action affordance:
+        * "forms": [{
         *   "op": "invokeaction",
         *   "href" : "http://camera.example.com:5683/takePicture",
         *   "response": {
-        *     "contentType": "image/jpeg",
-        *     "contentCoding": "gzip"
+        *     "contentType": "image/jpeg"
         *   }
-        *}
-        * See https://www.w3.org/TR/wot-thing-description/#example-23
+        * }]
+        * See https://www.w3.org/TR/wot-thing-description11/#form-response
         */
-        let response;
+        const response = await thing.invokeAction("takePicture");
         let image;
         try {
-          response = await thing.invokeAction("takePicture");
-          image = await response.value() // throws NotReadableError --> schema not defined
-        } catch(ex) {
+          image = await response.value();
+        } catch (ex) {
+          if (ex.name !== "NotReadableError") throw ex;
+          // Without an output schema, read the raw bytes instead.
           image = await response.arrayBuffer();
           // image: ArrayBuffer [0x1 0x2 0x3 0x5 0x15 0x23 ...]
         }
