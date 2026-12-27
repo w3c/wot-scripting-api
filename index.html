@@ -3295,6 +3295,9 @@
           <li>
             Set |this|.{{ExposedThing/[[readHandlers]]}}[|name|] to |handler|.
           </li>
+          <li>
+            Return `this`.
+          </li>
         </ol>
       </div>
     </section>
@@ -3456,7 +3459,10 @@
             [= exception/throw =] {{NotFoundError}} and stop.
           </li>
           <li>
-            Set |this|{{ExposedThing/[[observeHandlers]]}}[|name|] to |handler|.
+            Set |this|.{{ExposedThing/[[observeHandlers]]}}[|name|] to |handler|.
+          </li>
+          <li>
+            Return `this`.
           </li>
         </ol>
       </div>
@@ -3525,6 +3531,9 @@
           </li>
           <li>
             Set |this|.{{ExposedThing/[[unobserveHandlers]]}}[|name|] to |handler|.
+          </li>
+          <li>
+            Return `this`.
           </li>
         </ol>
       </div>
@@ -3707,6 +3716,9 @@
           <li>
             Set |this|.{{ExposedThing/[[writeHandlers]]}}[|name|] to |handler|.
           </li>
+          <li>
+            Return `this`.
+          </li>
         </ol>
       </div>
     </section>
@@ -3830,6 +3842,9 @@
           </li>
           <li>
             Set |this|.{{ExposedThing/[[actionHandlers]]}}[|name|] to |action|.
+          </li>
+          <li>
+            Return `this`.
           </li>
         </ol>
       </div>
