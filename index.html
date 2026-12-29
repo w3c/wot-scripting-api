@@ -4498,10 +4498,10 @@
                 If |fragment| is an {{object}}, then for each |key| defined in it:
                 <ol>
                   <li>
-                     Check if that |key| [=map/exists=] in |json| and |json|[|key| is equal to |fragment|.|key|.
+                     Check whether |td|[|key|] [=map/exists=] and |td|[|key|] is equal to |fragment|[|key|].
                   </li>
                   <li>
-                    If this is fails in any checks, discard |td| and continue the discovery process.
+                    If either check fails, discard |td| and continue the discovery process.
                   </li>
                 </ol>
               </li>
